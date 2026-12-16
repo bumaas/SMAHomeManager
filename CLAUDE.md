@@ -12,6 +12,10 @@ als Statusvariablen bereitstellt.
 - `library.json` (Repo-Wurzel) — Version, Build, Datum (Build-Konvention siehe globale CLAUDE.md)
 - `tests/check_locale.php` — Übersetzungs-Vollständigkeitscheck (läuft in der CI;
   lokal aus dem Repo-Wurzelverzeichnis: `C:\php\php tests\check_locale.php`)
+- `tests/harness.php` — Testrahmen auf dem Kernel-Stub (Submodul `tests/stubs`, symcon/SymconStubs);
+  Tests rufen `ReceiveData()` direkt mit dem Hex-Puffer auf, wie er im Debug unter RAW_IN steht
+- `tests/check-*.php` — Laufzeit-Checks, laufen in der CI; Fixtures in `tests/fixtures/` sind
+  unveränderte Debug-Mitschnitte von Anwendern
 
 ## Protokoll-Verarbeitung (SMA-Net)
 
@@ -24,6 +28,10 @@ als Statusvariablen bereitstellt.
 - Seriennummern-Filter: ohne konfigurierte Seriennummer werden die Pakete aller Geräte
   verarbeitet (keine Fixierung auf das erste Gerät); `SERIAL_NUMBER` zeigt die zuletzt
   empfangene Seriennummer.
+- Reihenfolge in `processData()`: Seriennummern-Filter, Protokoll-ID, erst dann die Drossel
+  (verlängertes Aktualisierungsintervall). Ein verworfenes Paket darf das Zeitfenster nicht
+  verbrauchen, sonst bekommt bei mehreren Geräten die Instanz des später sendenden Geräts nie
+  Werte (Forum t/136892/81, `tests/check-seriennummer-drossel.php`).
 - `GetConfigurationForParent()` konfiguriert den Multicast-Socket automatisch —
   Änderungen an Port/Multicast-IP nur dort.
 

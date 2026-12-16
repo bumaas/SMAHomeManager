@@ -278,16 +278,6 @@ class SMAHomeManagerDevice extends IPSModuleStrict
     public function ReceiveData($JSONString): string
     {
         // Verarbeitet die vom Parent-Socket eintreffenden Datenpakete
-        $interval = $this->ReadPropertyInteger(self::PROP_EXTENDED_UPDATE_INTERVAL);
-        if ($interval > 0) {
-            // Prüfung des Aktualisierungsintervalls zur Drosselung der Datenflut
-            $last = (int)$this->GetBuffer('LastUpdate');
-            if ($last > (time() - $interval)) {
-                return '';
-            }
-            $this->SetBuffer('LastUpdate', (string)time());
-        }
-
         try {
             $data = json_decode($JSONString, true, 512, JSON_THROW_ON_ERROR);
             $this->processData($data['Buffer']);
@@ -333,14 +323,26 @@ class SMAHomeManagerDevice extends IPSModuleStrict
             return;
         }
 
-        // Wenn noch keine Seriennummer konfiguriert war, setzen wir sie einmalig zur Info
-        $this->SetValue('SERIAL_NUMBER', $currentSerial);
-
         // SMA Protokoll 6069 Check (SMA Net): Andere Protokoll-IDs werden ignoriert
         $protokollID = unpack('n', substr($data, 16, 2))[1];
         if ($protokollID !== 0x6069) {
             return;
         }
+
+        // Drosselung erst nach Seriennummer und Protokoll: Ein Paket, das ohnehin verworfen wird,
+        // darf das Zeitfenster nicht verbrauchen. Sonst gewinnt bei mehreren Geräten im Netz das
+        // Paket des Geräts, das in jeder Sekunde zuerst sendet, und die Instanz bekommt nie Werte.
+        $interval = $this->ReadPropertyInteger(self::PROP_EXTENDED_UPDATE_INTERVAL);
+        if ($interval > 0) {
+            $last = (int)$this->GetBuffer('LastUpdate');
+            if ($last > (time() - $interval)) {
+                return;
+            }
+            $this->SetBuffer('LastUpdate', (string)time());
+        }
+
+        // Zuletzt empfangene Seriennummer zur Info
+        $this->SetValue('SERIAL_NUMBER', $currentSerial);
 
         $lookup = $this->getLookupMap();
         $offset = 28; // Datenbereich beginnt nach dem SMA Header
