@@ -11,7 +11,7 @@ declare(strict_types=1);
  * fremden Gerät stammte und danach verworfen wurde. Kommt das fremde Gerät in jeder Sekunde
  * zuerst, erhält die Instanz nie einen eigenen Wert.
  *
- * Fixture: unveränderter Debug-Mitschnitt der Home-Manager-Instanz (Intervall 0) von berndh.
+ * Fixture: unveränderter Debug-Mitschnitt der Home-Manager-Instanz (Intervall 0) eines Anwenders.
  * Er enthält jede Sekunde ein Paket des Home Managers 2.0 (Seriennummer 3011957519) und danach
  * eines des Energy Meters (1900201151), über 11 Sekunden.
  */

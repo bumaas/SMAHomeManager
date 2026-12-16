@@ -85,6 +85,41 @@ final class SMAHomeManagerDeviceHarness extends SMAHomeManagerDevice
         return parent::SetTimerInterval($Ident, $Milliseconds);
     }
 
+    /**
+     * Sprache der simulierten Anlage. Der Stub übersetzt nicht ('en' gibt den Schlüssel zurück);
+     * mit 'de' liest Translate() die deutschen Texte aus der echten locale.json des Moduls.
+     * Vor neueInstanz() setzen, denn die Namen entstehen beim ersten ApplyChanges.
+     */
+    public static string $sprache = 'en';
+
+    public function Translate(string $Text): string
+    {
+        if (self::$sprache !== 'de') {
+            return parent::Translate($Text);
+        }
+        static $de = null;
+        $de ??= json_decode(
+            (string) file_get_contents(dirname(__DIR__) . '/SMAHomeManagerDevice/locale.json'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        )['translations']['de'];
+        return $de[$Text] ?? $Text;
+    }
+
+    /** Alle Variablennamen der Instanz (Ident -> Name). */
+    public function namen(): array
+    {
+        $namen = [];
+        foreach (IPS_GetChildrenIDs($this->InstanceID) as $vid) {
+            $obj = IPS_GetObject($vid);
+            if ($obj['ObjectType'] === 2 /* Variable */) {
+                $namen[$obj['ObjectIdent']] = $obj['ObjectName'];
+            }
+        }
+        return $namen;
+    }
+
     /** InstanceID ist im Stub protected - für Tests von außen lesbar machen. */
     public function instanzId(): int
     {

@@ -41,6 +41,9 @@ als Statusvariablen bereitstellt.
   (Prefix + übersetzter Basisname + „+"/„−"-Suffix; Summen-Sonderfälle wie
   „Grid Consumption"). Deshalb meldet `tests/check_locale.php` die locale-Schlüssel
   der Variablennamen als „verwaist (nur Hinweis)" — das ist korrekt so.
+- Kein fester Text in den zusammengesetzten Namen: Auch das „gesamt“ der Summennamen
+  läuft über `Translate('total')`. `tests/check-variablennamen.php` prüft die Namen in
+  Englisch und Deutsch (Harness mit `$sprache = 'de'` liest die echte `locale.json`).
 - Bei Textänderungen synchron halten: `form.json` (englischer Schlüssel) ↔
   `locale.json` (deutscher Text) ↔ ggf. `README.md`.
 

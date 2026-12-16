@@ -6,7 +6,7 @@ declare(strict_types=1);
  * SMAHomeManagerDevice Klasse
  *
  * Dieses Modul wertet die Multicast-Datagramme eines SMA Home Managers oder SMA Energy Meters aus.
- * Die Daten werden per UDP (Standard-Port 9522) empfangen und in IP-Symcon Variablen geschrieben.
+ * Die Daten werden per UDP (Standard-Port 9522) empfangen und in Symcon-Variablen geschrieben.
  */
 enum MeasurementType: int
 {
@@ -415,7 +415,7 @@ class SMAHomeManagerDevice extends IPSModuleStrict
                 $subTitle  = $this->Translate(str_replace([' +', ' -'], '', $name));
                 $sign      = str_contains($name, '+') ? '+' : '-';
 
-                return sprintf('%s (%s(%s) gesamt)', $mainTitle, $subTitle, $sign);
+                return sprintf('%s (%s(%s) %s)', $mainTitle, $subTitle, $sign, $this->Translate('total'));
             }
         }
 
