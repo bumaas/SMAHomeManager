@@ -51,3 +51,10 @@ als Statusvariablen bereitstellt.
 
 Keine globalen Profile; Variablen nutzen `VARIABLE_PRESENTATION_VALUE_PRESENTATION`
 mit Suffix/Digits und teils Intervall-Umrechnung (kW/kWh) direkt aus `MEASUREMENTS`.
+
+- Zählerstände (Suffix kWh) nehmen `PRESENTATION_INTERVALS_KWH`, Leistungen `_KW`; ein Zähler mit
+  kW-Intervall zeigte ab 1000 kWh „30,1 kW“. Intervalle nur mit Feldern, die Symcon kennt
+  (kein `ColorDisplay`, sonst Warnung je Variable und Kernelstart). Test `tests/check-darstellung-intervalle.php`
+  gegen die Felder aus `IPS_GetPresentation` am nuc (`tests/fixtures/praesentation-wertanzeige_nuc.json`).
+- Der Stub übernimmt geänderte Properties erst in `parent::ApplyChanges()`, das Modul ruft es nach
+  `RegisterVariables()` auf. Tests sehen deshalb nur die Summenvariablen der Vorgabe-Konfiguration.

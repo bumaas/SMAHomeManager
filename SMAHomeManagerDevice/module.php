@@ -31,7 +31,6 @@ class SMAHomeManagerDevice extends IPSModuleStrict
 
     private const array PRESENTATION_INTERVALS_KW = [
         [
-            'ColorDisplay'     => -1,
             'IntervalMinValue' => 1000,
             'IntervalMaxValue' => 999999999,
             'ConstantActive'   => false,
@@ -52,7 +51,6 @@ class SMAHomeManagerDevice extends IPSModuleStrict
 
     private const array PRESENTATION_INTERVALS_KWH = [
         [
-            'ColorDisplay'        => -1,
             'IntervalMinValue'    => 0,
             'IntervalMaxValue'    => 1,
             'ConstantActive'      => false,
@@ -106,7 +104,7 @@ class SMAHomeManagerDevice extends IPSModuleStrict
             'name'      => 'Counter Real Power -',
             'divisor'   => 3600000,
             'suffix'    => ' kWh',
-            'intervals' => self::PRESENTATION_INTERVALS_KW,
+            'intervals' => self::PRESENTATION_INTERVALS_KWH,
             'digits'    => 1,
             'detail'    => false,
             'type'      => MeasurementType::RealPowerNegative
